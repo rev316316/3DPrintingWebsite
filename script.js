@@ -60,12 +60,12 @@ form.addEventListener('submit', async (e) => {
   const message = form.message.value.trim();
 
   if (!name || !email || !message) {
-    status.style.color = '#ff4444';
+    status.style.color = '#ff6b5e';
     status.textContent = 'Please fill in all fields.';
     return;
   }
 
-  status.style.color = '#bf00ff';
+  status.style.color = '#FF6A1A';
   status.textContent = 'Sending...';
 
   try {
@@ -77,14 +77,14 @@ form.addEventListener('submit', async (e) => {
 
     if (res.ok) {
       form.reset();
-      status.style.color = '#4caf50';
+      status.style.color = '#7BC47F';
       status.textContent = 'Message sent! I\'ll get back to you soon.';
       setTimeout(() => { status.textContent = ''; }, 5000);
     } else {
       throw new Error('Server error');
     }
   } catch {
-    status.style.color = '#ff4444';
+    status.style.color = '#ff6b5e';
     status.textContent = 'Something went wrong. Try emailing directly.';
   }
 });

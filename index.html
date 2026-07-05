@@ -147,28 +147,28 @@
 
   <!-- ── CONTACT ── -->
   <section class="contact section" id="contact">
-    <div class="container contact-inner">
-      <div class="contact-text">
-        <span class="section-label">Get in Touch</span>
-        <h2>Ready to Start Your Project?</h2>
+    <div class="container contact-grid">
+      <div class="contact-copy reveal">
+        <span class="eyebrow">// get in touch</span>
+        <h2>Ready to start your project?</h2>
         <p>Fill out the form and we'll get back to you with a quote within one business day.</p>
-        <p class="contact-email">Or email directly: <a href="mailto:rev316.jp@gmail.com">rev316.jp@gmail.com</a></p>
+        <p class="contact-email"><span class="eyebrow" style="margin:0;">or email</span><a href="mailto:rev316.jp@gmail.com">rev316.jp@gmail.com</a></p>
       </div>
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-group">
-          <label for="name">Your Name</label>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
           <input type="text" id="name" name="name" placeholder="Jane Smith" required />
         </div>
-        <div class="form-group">
-          <label for="email">Email Address</label>
+        <div class="field">
+          <label for="email">Email address</label>
           <input type="email" id="email" name="email" placeholder="jane@example.com" required />
         </div>
-        <div class="form-group">
-          <label for="message">Tell Us About Your Project</label>
+        <div class="field">
+          <label for="message">Tell us about your project</label>
           <textarea id="message" name="message" rows="5" placeholder="Material, dimensions, quantity, deadline..." required></textarea>
         </div>
-        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
-        <p class="form-status" id="formStatus"></p>
+        <button type="submit" class="btn btn-primary btn-full">Send message</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>

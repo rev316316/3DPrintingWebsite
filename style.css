@@ -213,3 +213,23 @@ a { color: inherit; }
 .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s var(--ease); }
 .faq-answer p { padding-bottom: 22px; font-size: 1rem; }
 .faq-item.active .faq-answer { max-height: 240px; }
+
+/* ── CONTACT ── */
+.contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: start; }
+.contact-copy p { margin-top: 14px; }
+.contact-email { display: flex; flex-direction: column; gap: 4px; margin-top: 24px; }
+.contact-email a { font-family: 'Spline Sans Mono', monospace; color: var(--clr-accent); text-decoration: none; font-size: 1rem; }
+.contact-email a:hover { text-decoration: underline; }
+.contact-form { display: flex; flex-direction: column; gap: 18px; }
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font-size: 0.85rem; font-weight: 500; color: var(--clr-muted); }
+.field input, .field textarea {
+  font-family: 'Hanken Grotesk', sans-serif; font-size: 0.98rem; color: var(--clr-text);
+  background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: 12px;
+  padding: 13px 15px; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); resize: vertical;
+}
+.field input::placeholder, .field textarea::placeholder { color: #6E6154; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--clr-accent); box-shadow: 0 0 0 3px rgba(255,106,26,0.15); }
+.form-status { font-family: 'Spline Sans Mono', monospace; font-size: 0.85rem; min-height: 1.2em; margin-top: 4px; }
+
+@media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
