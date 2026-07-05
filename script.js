@@ -3,8 +3,9 @@ const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
 hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
+  const open = hamburger.classList.toggle('open');
   navLinks.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(open));
 });
 
 // Close menu when a nav link is clicked
@@ -38,12 +39,10 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   });
 });
 
-// ── SMOOTH NAVBAR BACKGROUND ON SCROLL ──
-const navbar = document.querySelector('.navbar');
+// ── NAVBAR BACKGROUND ON SCROLL ──
+const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
-  navbar.style.background = window.scrollY > 40
-    ? 'rgba(13,13,13,0.97)'
-    : 'rgba(13,13,13,0.85)';
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
 });
 
 // Contact form — show success message (wire up to a backend/Formspree later)

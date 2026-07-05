@@ -8,22 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ── NAVIGATION ── -->
-  <nav class="navbar">
+  <nav class="navbar" id="navbar">
     <div class="container nav-inner">
-      <a href="#" class="logo">Rev<span>3D</span></a>
+      <a href="#home" class="logo">Rev<span>3D</span></a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#about" class="nav-close">About</a></li>
         <li><a href="#services" class="nav-close">Services</a></li>
         <li><a href="#faq" class="nav-close">FAQ</a></li>
-        <li><a href="#contact" class="nav-close">Contact</a></li>
+        <li><a href="#contact" class="nav-close nav-cta">Get a quote</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -179,6 +179,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>
