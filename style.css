@@ -166,3 +166,14 @@ a { color: inherit; }
   .hero-visual { display: none; }
   .hero { min-height: auto; padding-top: 120px; }
 }
+
+/* ── ABOUT ── */
+.about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.slot--about { aspect-ratio: 4 / 5; }
+.about-copy p { margin-bottom: 16px; }
+.stats { list-style: none; display: flex; flex-wrap: wrap; gap: 32px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--clr-border); }
+.stat { display: flex; flex-direction: column; }
+.stat strong { font-family: 'Fraunces', serif; font-size: 1.9rem; font-weight: 500; color: var(--clr-text); }
+.stat span { font-family: 'Spline Sans Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--clr-muted); text-transform: uppercase; margin-top: 4px; }
+
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
