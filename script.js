@@ -16,11 +16,12 @@ document.querySelectorAll('.nav-close').forEach(link => {
   });
 });
 
-// ── SCROLL ANIMATIONS ──
-const fadeEls = document.querySelectorAll('.fade-up');
+// ── SCROLL REVEAL ──
+const fadeEls = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
+  entries.forEach((entry, i) => {
     if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${Math.min(i * 60, 240)}ms`;
       entry.target.classList.add('visible');
       observer.unobserve(entry.target); // animate once, don't reset
     }

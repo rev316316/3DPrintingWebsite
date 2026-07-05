@@ -233,3 +233,10 @@ a { color: inherit; }
 .form-status { font-family: 'Spline Sans Mono', monospace; font-size: 0.85rem; min-height: 1.2em; margin-top: 4px; }
 
 @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ── FOOTER ── */
+.footer { position: relative; padding: 40px 0; border-top: 1px solid var(--clr-border); }
+.footer-lines { position: absolute; top: -1px; left: 0; right: 0; height: 40px; opacity: 0.25; -webkit-mask-image: linear-gradient(to bottom, #000, transparent); mask-image: linear-gradient(to bottom, #000, transparent); }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-inner p { font-family: 'Spline Sans Mono', monospace; font-size: 0.8rem; color: var(--clr-muted); }
+.footer .logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; text-decoration: none; }
