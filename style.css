@@ -177,3 +177,20 @@ a { color: inherit; }
 .stat span { font-family: 'Spline Sans Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em; color: var(--clr-muted); text-transform: uppercase; margin-top: 4px; }
 
 @media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } }
+
+/* ── SERVICES (bento) ── */
+.services-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.tile {
+  background: var(--clr-surface); border: 1px solid var(--clr-border); border-radius: 18px;
+  padding: 24px; display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 0.25s var(--ease), transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+.tile:hover { border-color: var(--clr-border-strong); background: var(--clr-surface-2); transform: translateY(-3px); }
+.tile--feature { grid-row: span 2; justify-content: flex-end; background: var(--clr-surface-2); }
+.tile-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: rgba(255,106,26,0.12); color: var(--clr-accent); margin-bottom: 4px; }
+.tile-tag { font-family: 'Spline Sans Mono', monospace; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--clr-accent); text-transform: lowercase; }
+.tile p { font-size: 0.95rem; }
+.tile--feature h3 { font-size: 1.7rem; }
+
+@media (max-width: 860px) { .services-bento { grid-template-columns: 1fr 1fr; } .tile--feature { grid-row: auto; grid-column: 1 / -1; } }
+@media (max-width: 560px) { .services-bento { grid-template-columns: 1fr; } .tile--feature { grid-column: auto; } }
