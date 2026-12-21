@@ -31,7 +31,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -42,6 +42,7 @@
     <div class="container nav-inner">
       <a href="#home" class="logo">Rev<span>3D</span></a>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#gallery" class="nav-close">Gallery</a></li>
         <li><a href="#about" class="nav-close">About</a></li>
         <li><a href="#services" class="nav-close">Services</a></li>
         <li><a href="#faq" class="nav-close">FAQ</a></li>
@@ -66,9 +67,10 @@
         </p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Get a free quote</a>
-          <a href="#services" class="btn btn-ghost">See what we offer</a>
+          <a href="#services" class="btn btn-ghost">Services &amp; prices</a>
         </div>
       </div>
+      <img class="hero-photo" src="images/hero-printer.jpg" width="1200" height="750" alt="3D printer laying down a red print under teal and orange light" loading="lazy" />
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-lines layer-lines"></div>
         <svg class="print-art" viewBox="0 0 400 500" fill="none" stroke-linecap="round">
@@ -77,6 +79,37 @@
           <path class="print-nozzle" d="M272 129l-10 -14v-34h20v34zM250 81h44v-26h-44z"/>
           <path class="print-bed" d="M70 442H330"/>
         </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY (placeholder stock photos, see images/CREDITS.md) ── -->
+  <section class="gallery section" id="gallery">
+    <div class="container">
+      <span class="eyebrow">// gallery</span>
+      <h2>Ideas worth printing</h2>
+      <p>Sample photos for now. Pictures of our own prints are on the way.</p>
+      <div class="gallery-grid reveal">
+        <figure class="shot shot--large">
+          <img src="images/helmet.jpg" width="1100" height="950" alt="Matte black sci-fi helmet seen from the side" loading="lazy" />
+          <figcaption>Props &amp; cosplay</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/miniatures.jpg" width="800" height="640" alt="Unpainted grey goblin miniatures standing among green dice" loading="lazy" />
+          <figcaption>Miniatures</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/skull.jpg" width="800" height="640" alt="White skull model with an open lattice surface" loading="lazy" />
+          <figcaption>Display pieces</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/models.jpg" width="800" height="640" alt="Grey castle model on a desk beside other printed models" loading="lazy" />
+          <figcaption>Models</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="images/printing.jpg" width="800" height="640" alt="Star-shaped print in teal, orange, and white on a printer bed" loading="lazy" />
+          <figcaption>On the printer</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -119,26 +152,54 @@
           <h3>Props &amp; Cosplay</h3>
           <span class="tile-tag">helmets · armor · replicas</span>
           <p>Helmets, armor, replicas, and prop pieces printed to fit your build and ready for finishing and paint.</p>
+          <p class="tile-price">From $40 <small>helmets from $120</small></p>
         </article>
         <article class="tile reveal">
           <span class="tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
           <h3>Miniatures</h3>
           <span class="tile-tag">fine detail</span>
           <p>Tabletop miniatures, wargaming pieces, and collectibles printed with fine detail and a clean finish.</p>
+          <p class="tile-price">From $10 <small>each</small></p>
         </article>
         <article class="tile reveal">
           <span class="tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
           <h3>Custom designs</h3>
           <span class="tile-tag">STL · OBJ</span>
           <p>Have an idea, sketch, or STL file? Send it over and we'll bring your design to life with precision.</p>
+          <p class="tile-price">From $25</p>
         </article>
         <article class="tile reveal">
           <span class="tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
           <h3>Everyday items</h3>
           <span class="tile-tag">practical</span>
           <p>Phone stands, cable organizers, mounts, and replacement parts — practical solutions built to last.</p>
+          <p class="tile-price">From $15</p>
         </article>
       </div>
+      <div class="shipping reveal">
+        <div>
+          <h3>Shipping is added by size</h3>
+          <p>Typical US cost per box. Your quote will show the exact amount.</p>
+        </div>
+        <dl class="shipping-rates">
+          <div><dt>Small <span>minis, small parts</span></dt><dd>$8–$12</dd></div>
+          <div><dt>Medium <span>shoebox size</span></dt><dd>$12–$20</dd></div>
+          <div><dt>Large <span>helmets, armor</span></dt><dd>$20–$40</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── HOW IT WORKS ── -->
+  <section class="how section" id="how">
+    <div class="container">
+      <span class="eyebrow">// how it works</span>
+      <h2>From idea to finished print</h2>
+      <ol class="steps">
+        <li class="reveal"><h3>Send your idea</h3><p>Share an STL or OBJ file, a link, or a sketch, with the size, color, and quantity you need.</p></li>
+        <li class="reveal"><h3>Get a free quote</h3><p>We reply within one business day with a price, the shipping cost, and a timeline.</p></li>
+        <li class="reveal"><h3>We print and ship it</h3><p>Most orders are completed within 48 hours, then packed and sent to you.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -166,7 +227,7 @@
         </div>
         <div class="faq-item reveal">
           <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-5">How much does it cost? <span class="faq-icon" aria-hidden="true"></span></button></h3>
-          <div class="faq-answer" id="faq-5"><p>Pricing depends on size, material, and complexity. Contact us for a free, no-obligation quote.</p></div>
+          <div class="faq-answer" id="faq-5"><p>Everyday items start at $15, miniatures at $10, and props at $40. The final price depends on size, material, and complexity, and shipping is added based on the size of the print. Contact us for a free, no-obligation quote.</p></div>
         </div>
       </div>
     </div>
@@ -225,6 +286,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
