@@ -1,19 +1,30 @@
+// Lets the CSS hide animated content only when this script is running
+document.documentElement.classList.add('js');
+
 // ── HAMBURGER MENU ──
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
-  const open = hamburger.classList.toggle('open');
-  navLinks.classList.toggle('open');
+function setMenu(open) {
+  hamburger.classList.toggle('open', open);
+  navLinks.classList.toggle('open', open);
   hamburger.setAttribute('aria-expanded', String(open));
+}
+
+hamburger.addEventListener('click', () => {
+  setMenu(!navLinks.classList.contains('open'));
 });
 
 // Close menu when a nav link is clicked
 document.querySelectorAll('.nav-close').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
-  });
+  link.addEventListener('click', () => setMenu(false));
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    hamburger.focus();
+  }
 });
 
 // ── SCROLL REVEAL ──
@@ -49,43 +60,64 @@ window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 40);
 });
 
-// Contact form — show success message (wire up to a backend/Formspree later)
+// ── CONTACT FORM ──
 const form = document.getElementById('contactForm');
-const status = document.getElementById('formStatus');
+const formStatus = document.getElementById('formStatus');
+const submitBtn = form.querySelector('button[type="submit"]');
+const requiredFields = form.querySelectorAll('[required]');
+form.noValidate = true; // we show our own messages; without JS the browser's still work
+
+function setStatus(text, type = '') {
+  formStatus.className = `form-status ${type}`;
+  formStatus.textContent = text;
+}
+
+function validate(field) {
+  let error = '';
+  if (!field.value.trim()) error = 'Please fill this in.';
+  else if (!field.checkValidity()) error = 'Please enter a valid email, like jane@example.com.';
+  document.getElementById(`${field.id}-error`).textContent = error;
+  field.setAttribute('aria-invalid', String(Boolean(error)));
+  return !error;
+}
+
+// Once a field has been flagged, clear its message as soon as it is fixed
+requiredFields.forEach(field => field.addEventListener('input', () => {
+  if (field.getAttribute('aria-invalid') === 'true') validate(field);
+}));
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (submitBtn.disabled) return;
 
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
-
-  if (!name || !email || !message) {
-    status.style.color = '#ff6b5e';
-    status.textContent = 'Please fill in all fields.';
+  const invalid = [...requiredFields].filter(field => !validate(field));
+  if (invalid.length) {
+    setStatus('');
+    invalid[0].focus();
     return;
   }
 
-  status.style.color = '#FF6A1A';
-  status.textContent = 'Sending...';
+  submitBtn.disabled = true;
+  setStatus('Sending...');
 
   try {
-    const res = await fetch('https://formspree.io/f/xbdvgewv', {
+    const res = await fetch(form.action, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, message })
+      headers: { Accept: 'application/json' },
+      body: new FormData(form)
     });
 
     if (res.ok) {
       form.reset();
-      status.style.color = '#7BC47F';
-      status.textContent = 'Message sent! I\'ll get back to you soon.';
-      setTimeout(() => { status.textContent = ''; }, 5000);
+      setStatus('Message sent! I\'ll get back to you soon.', 'is-success');
+    } else if (res.status === 422) {
+      setStatus('Your message wasn\'t accepted. Please check your email address and try again.', 'is-error');
     } else {
-      throw new Error('Server error');
+      throw new Error(`Formspree returned ${res.status}`);
     }
   } catch {
-    status.style.color = '#ff6b5e';
-    status.textContent = 'Something went wrong. Try emailing directly.';
+    setStatus('Your message didn\'t send. Please try again, or email us directly.', 'is-error');
+  } finally {
+    submitBtn.disabled = false;
   }
 });
