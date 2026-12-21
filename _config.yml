@@ -1,0 +1,4 @@
+# GitHub Pages: keep these out of the published site
+exclude:
+  - docs
+  - README.md

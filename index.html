@@ -3,18 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://formspree.io; form-action https://formspree.io; base-uri 'none'" />
   <title>Rev3D | Custom 3D Printing Studio</title>
+  <meta name="description" content="Custom 3D printing in PLA and PETG: props, cosplay, miniatures, prototypes, and replacement parts. Most orders done within 48 hours. Get a free quote." />
+  <link rel="canonical" href="https://rev316316.github.io/3DPrintingWebsite/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Rev3D" />
+  <meta property="og:title" content="Rev3D | Custom 3D Printing Studio" />
+  <meta property="og:description" content="Props, miniatures, prototypes, and custom parts, printed to spec. Get a free quote." />
+  <meta property="og:url" content="https://rev316316.github.io/3DPrintingWebsite/" />
+  <meta property="og:image" content="https://rev316316.github.io/3DPrintingWebsite/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rev3D: Craftsmanship in every layer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#171310" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Rev3D",
+    "description": "Custom 3D printing studio for props, miniatures, prototypes, and everyday parts.",
+    "url": "https://rev316316.github.io/3DPrintingWebsite/",
+    "image": "https://rev316316.github.io/3DPrintingWebsite/og.png"
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Hanken+Grotesk:wght@400;500;600&family=Spline+Sans+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ── NAVIGATION ── -->
-  <nav class="navbar" id="navbar">
+  <nav class="navbar" id="navbar" aria-label="Main">
     <div class="container nav-inner">
       <a href="#home" class="logo">Rev<span>3D</span></a>
       <ul class="nav-links" id="navLinks">
@@ -23,12 +47,13 @@
         <li><a href="#faq" class="nav-close">FAQ</a></li>
         <li><a href="#contact" class="nav-close nav-cta">Get a quote</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 
+  <main id="main">
   <!-- ── HERO ── -->
   <section class="hero" id="home">
     <div class="container hero-grid">
@@ -46,9 +71,12 @@
       </div>
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-lines layer-lines"></div>
-        <figure class="slot slot--hero">
-          <span class="slot-label">a print in progress</span>
-        </figure>
+        <svg class="print-art" viewBox="0 0 400 500" fill="none" stroke-linecap="round">
+          <path class="print-layers" d="M129 430H271M126 422H274M124 414H276M121 406H279M118 398H282M115 390H285M113 382H287M111 374H289M108 366H292M106 358H294M104 350H296M103 342H297M101 334H299M100 326H300M98 318H302M98 310H302M97 302H303M96 294H304M96 286H304M96 278H304M96 270H304M96 262H304M97 254H303M97 246H303M98 238H302M100 230H300M101 222H299M103 214H297M104 206H296M106 198H294M109 190H291M111 182H289M113 174H287M116 166H284M119 158H281M122 150H278M125 142H275"/>
+          <path class="print-hot" d="M128 134H272"/>
+          <path class="print-nozzle" d="M272 129l-10 -14v-34h20v34zM250 81h44v-26h-44z"/>
+          <path class="print-bed" d="M70 442H330"/>
+        </svg>
       </div>
     </div>
   </section>
@@ -56,12 +84,11 @@
   <!-- ── ABOUT ── -->
   <section class="about section" id="about">
     <div class="container about-grid">
-      <figure class="slot slot--about reveal">
-        <span class="slot-label">your workspace / a finished print</span>
-      </figure>
-      <div class="about-copy reveal">
+      <div class="reveal">
         <span class="eyebrow">// our story</span>
         <h2>Turning digital designs into things you can hold</h2>
+      </div>
+      <div class="about-copy reveal">
         <p>
           Rev3D started with a passion for turning digital designs into
           high-quality physical objects. That focus on detail and reliability
@@ -73,9 +100,9 @@
           to finish.
         </p>
         <ul class="stats">
-          <li class="stat"><strong>500+</strong><span>parts printed</span></li>
           <li class="stat"><strong>48hr</strong><span>typical turnaround</span></li>
-          <li class="stat"><strong>5★</strong><span>avg. rating</span></li>
+          <li class="stat"><strong>PLA + PETG</strong><span>materials</span></li>
+          <li class="stat"><strong>Free</strong><span>quotes</span></li>
         </ul>
       </div>
     </div>
@@ -122,24 +149,24 @@
       <h2>Common questions</h2>
       <div class="faq-list">
         <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">What file formats do you accept? <span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-answer"><p>We accept STL and OBJ files. If you're unsure which format your software exports, send it over and we'll take care of it.</p></div>
+          <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-1">What file formats do you accept? <span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-1"><p>We accept STL and OBJ files. If you're unsure which format your software exports, send it over and we'll take care of it.</p></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">How long does it take? <span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-answer"><p>Most orders are completed within 48 hours. Larger or more complex prints may take longer, and we'll always provide a clear timeline upfront.</p></div>
+          <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-2">How long does it take? <span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-2"><p>Most orders are completed within 48 hours. Larger or more complex prints may take longer, and we'll always provide a clear timeline upfront.</p></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">What materials do you use? <span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-answer"><p>We primarily print in PLA and PETG. If you need a specific material, reach out and we'll let you know what's possible.</p></div>
+          <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-3">What materials do you use? <span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-3"><p>We primarily print in PLA and PETG. If you need a specific material, reach out and we'll let you know what's possible.</p></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">How do I place an order? <span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-answer"><p>Fill out the contact form below or email us directly. Include your file along with any details about size, color, and quantity.</p></div>
+          <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-4">How do I place an order? <span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-4"><p>Fill out the contact form below or email us directly. Include a link to your file, or attach it to your email, along with any details about size, color, and quantity.</p></div>
         </div>
         <div class="faq-item reveal">
-          <button class="faq-question" aria-expanded="false">How much does it cost? <span class="faq-icon" aria-hidden="true"></span></button>
-          <div class="faq-answer"><p>Pricing depends on size, material, and complexity. Contact us for a free, no-obligation quote.</p></div>
+          <h3><button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-5">How much does it cost? <span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-answer" id="faq-5"><p>Pricing depends on size, material, and complexity. Contact us for a free, no-obligation quote.</p></div>
         </div>
       </div>
     </div>
@@ -152,36 +179,52 @@
         <span class="eyebrow">// get in touch</span>
         <h2>Ready to start your project?</h2>
         <p>Fill out the form and we'll get back to you with a quote within one business day.</p>
-        <p class="contact-email"><span class="eyebrow" style="margin:0;">or email</span><a href="mailto:rev316.jp@gmail.com">rev316.jp@gmail.com</a></p>
+        <p class="contact-email"><span class="eyebrow">or email</span><a href="mailto:rev316.jp@gmail.com">rev316.jp@gmail.com</a></p>
       </div>
-      <form class="contact-form reveal" id="contactForm" novalidate>
+      <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xbdvgewv" method="POST">
         <div class="field">
           <label for="name">Your name</label>
-          <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Jane Smith" aria-describedby="name-error" required />
+          <p class="field-error" id="name-error"></p>
         </div>
         <div class="field">
           <label for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="jane@example.com" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" aria-describedby="email-error" required />
+          <p class="field-error" id="email-error"></p>
         </div>
         <div class="field">
           <label for="message">Tell us about your project</label>
-          <textarea id="message" name="message" rows="5" placeholder="Material, dimensions, quantity, deadline..." required></textarea>
+          <textarea id="message" name="message" rows="5" placeholder="Material, dimensions, quantity, deadline..." aria-describedby="message-error" required></textarea>
+          <p class="field-error" id="message-error"></p>
+        </div>
+        <div class="field">
+          <label for="file_link">Link to your file (optional)</label>
+          <input type="text" inputmode="url" id="file_link" name="file_link" placeholder="Google Drive, Dropbox, Thingiverse..." aria-describedby="file-hint" />
+          <p class="field-hint" id="file-hint">Make sure anyone with the link can view it. You can also email us the file.</p>
+        </div>
+        <!-- Spam trap: people never see this field, so Formspree discards anything that fills it in -->
+        <div class="trap" aria-hidden="true">
+          <label for="_gotcha">Leave this empty</label>
+          <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
         </div>
         <button type="submit" class="btn btn-primary btn-full">Send message</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        <p class="field-hint">We only use your details to reply to you. See our <a href="privacy.html">privacy note</a>.</p>
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- ── FOOTER ── -->
   <footer class="footer">
     <div class="footer-lines layer-lines" aria-hidden="true"></div>
     <div class="container footer-inner">
       <a href="#home" class="logo">Rev<span>3D</span></a>
-      <p>&copy; 2026 Rev3D. All rights reserved.</p>
+      <p><a href="privacy.html">Privacy</a> &middot; &copy; 2026 Rev3D. All rights reserved.</p>
     </div>
   </footer>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
